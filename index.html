@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUPAFLORA — Premium Plants & Flowers, Grown in Canterbury</title>
+<meta name="description" content="SUPAFLORA — premium plants, flowers and signature Sandersonia golden bells, grown in Rolleston, Canterbury. Shop online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== SUPAFLORA SHOP — product-forward variant ===== */
+/* <!-- CONFIRM: brand colours --> */
+:root{
+  --green:#1f9d55;        /* fresh vibrant green accent */
+  --green-d:#157a41;
+  --green-dd:#0c5b2f;
+  --ink:#1a2420;
+  --muted:#5b6b62;
+  --line:#e7ece8;
+  --bg:#ffffff;
+  --soft:#f5f8f5;
+  --gold:#e8a92b;
+  --radius:14px;
+  --shadow:0 6px 22px -12px rgba(20,60,40,.28);
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.98rem;padding:13px 22px;border-radius:999px;background:var(--green);color:#fff;transition:.18s;line-height:1}
+.btn:hover{background:var(--green-d);transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--green);color:var(--green-d);background:#fff}
+.btn.lg{padding:16px 30px;font-size:1.05rem}
+
+/* ===== announcement strip ===== */
+.strip{background:var(--green-dd);color:#eafaf0;text-align:center;font-size:.82rem;font-weight:600;letter-spacing:.04em;padding:8px 16px}
+.strip b{color:#fff}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.42rem;letter-spacing:-.03em}
+.logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--green-dd));display:grid;place-items:center;color:#fff;font-size:1.1rem}
+.logo span{color:var(--green-d)}
+nav.main{display:flex;gap:24px;margin-left:18px}
+nav.main a{font-weight:600;font-size:.95rem;color:var(--muted);transition:.15s}
+nav.main a:hover{color:var(--green-d)}
+.hd-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.cart-btn{position:relative;display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 16px 9px 14px;cursor:pointer;font-family:inherit;font-weight:700;font-size:.92rem;color:var(--ink);transition:.15s}
+.cart-btn:hover{border-color:var(--green);color:var(--green-d)}
+.cart-btn svg{width:20px;height:20px}
+.cart-count{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;border-radius:999px;background:var(--green);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .2s cubic-bezier(.5,1.6,.5,1)}
+.cart-count.show{transform:scale(1)}
+.burger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:5px}
+.burger span{width:24px;height:2.5px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger.x span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.x span:nth-child(2){opacity:0}
+.burger.x span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ===== hero ===== */
+.hero{position:relative;min-height:clamp(420px,58vh,560px);display:flex;align-items:center;color:#fff;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,40,24,.72) 0%,rgba(8,40,24,.34) 60%,rgba(8,40,24,.15) 100%);z-index:-1}
+.hero .wrap{padding-top:54px;padding-bottom:54px}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.7rem);max-width:16ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero p{font-size:clamp(1.02rem,1.8vw,1.22rem);margin:16px 0 26px;max-width:38ch;color:#eafaf0;font-weight:500}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(4px)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.22);color:#fff}
+
+/* ===== trust row ===== */
+.trust{background:var(--soft);border-bottom:1px solid var(--line)}
+.trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 38px;padding:16px 22px}
+.trust div{display:flex;align-items:center;gap:9px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.trust svg{width:18px;height:18px;color:var(--green)}
+
+/* ===== shop ===== */
+.shop{padding:46px 0 60px}
+.shop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.shop-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+.shop-head p{color:var(--muted);font-weight:500;margin-top:4px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 28px}
+.chip{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--green);color:var(--green-d)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:22px}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:#dbe6df}
+.card .imgwrap{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--soft)}
+.card .imgwrap img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.card:hover .imgwrap img{transform:scale(1.05)}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:var(--green-dd);font-size:.7rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tag.gold{background:var(--gold);color:#3a2a00}
+.card .body{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:1.04rem;font-weight:700;letter-spacing:-.01em}
+.card .desc{color:var(--muted);font-size:.85rem;margin-top:3px;flex:1}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px}
+.card .price{font-weight:800;font-size:1.18rem;color:var(--ink)}
+.card .price small{font-weight:600;font-size:.78rem;color:var(--muted)}
+.add{border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.88rem;background:var(--soft);color:var(--green-d);border:1.5px solid var(--line);border-radius:999px;padding:9px 15px;transition:.15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.add:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.add svg{width:16px;height:16px}
+
+/* ===== sandersonia feature band ===== */
+.feature{background:linear-gradient(120deg,var(--green-dd),var(--green-d));color:#fff;overflow:hidden}
+.feature .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:0;align-items:stretch;padding:0}
+.feature .txt{padding:46px 40px 46px 22px;align-self:center}
+.feature .txt .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.feature h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin:8px 0 10px}
+.feature p{color:#dbf0e3;font-weight:500;max-width:42ch;margin-bottom:20px}
+.feature .btn{background:var(--gold);color:#3a2a00}
+.feature .btn:hover{background:#f0b84a}
+.feature .pic{position:relative;min-height:300px}
+.feature .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ===== wholesale strip ===== */
+.whole{padding:40px 0}
+.whole .box{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.whole h3{font-size:1.35rem}
+.whole p{color:var(--muted);font-weight:500;margin-top:3px}
+
+/* ===== footer ===== */
+footer{background:var(--ink);color:#cdd8d1;padding:50px 0 26px;margin-top:10px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer p{font-size:.92rem;line-height:1.7;color:#9fb0a6}
+footer h4{color:#fff;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+footer a.fl{display:block;color:#cdd8d1;font-size:.92rem;padding:4px 0;transition:.15s}
+footer a.fl:hover{color:var(--green);transform:translateX(2px)}
+.socials{display:flex;gap:10px;margin-top:14px}
+.socials a{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;transition:.15s}
+.socials a:hover{background:var(--green)}
+.socials svg{width:18px;height:18px;color:#fff}
+.fbot{border-top:1px solid rgba(255,255,255,.1);margin-top:38px;padding-top:20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#8295 8b;color:#82958b}
+.fbot a{color:#cdd8d1}
+.fbot a:hover{color:var(--green)}
+
+/* ===== cart drawer ===== */
+.overlay{position:fixed;inset:0;background:rgba(10,30,20,.45);opacity:0;visibility:hidden;transition:.25s;z-index:90}
+.overlay.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:100;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);box-shadow:-10px 0 40px -12px rgba(0,0,0,.3)}
+.drawer.open{transform:translateX(0)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:1.2rem}
+.close{background:var(--soft);border:none;width:34px;height:34px;border-radius:999px;cursor:pointer;font-size:1.1rem;color:var(--ink);display:grid;place-items:center;transition:.15s}
+.close:hover{background:#e7ece8}
+.ditems{flex:1;overflow-y:auto;padding:8px 22px}
+.empty{text-align:center;color:var(--muted);padding:60px 20px}
+.empty svg{width:54px;height:54px;color:var(--line);margin:0 auto 14px}
+.litem{display:flex;gap:13px;padding:16px 0;border-bottom:1px solid var(--line)}
+.litem img{width:66px;height:66px;border-radius:10px;object-fit:cover;background:var(--soft);flex-shrink:0}
+.litem .li-b{flex:1;min-width:0}
+.litem h4{font-size:.95rem;font-weight:700}
+.litem .li-price{color:var(--muted);font-size:.84rem;margin-top:2px}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:28px;height:28px;border:none;background:none;cursor:pointer;font-size:1.05rem;color:var(--green-d);font-weight:700}
+.qty button:hover{color:var(--green)}
+.qty span{min-width:26px;text-align:center;font-weight:700;font-size:.9rem}
+.li-r{text-align:right;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end}
+.li-r .lp{font-weight:800}
+.rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.78rem;text-decoration:underline}
+.rm:hover{color:#c0392b}
+.dfoot{border-top:1px solid var(--line);padding:18px 22px 22px}
+.subt{display:flex;justify-content:space-between;font-weight:800;font-size:1.12rem;margin-bottom:5px}
+.ship-note{color:var(--muted);font-size:.82rem;margin-bottom:14px}
+.demo-note{background:#fff7e6;border:1px solid #f1dca6;color:#8a6d1f;font-size:.82rem;font-weight:600;border-radius:10px;padding:11px 13px;margin-bottom:14px;display:flex;gap:8px;align-items:flex-start}
+.demo-note svg{width:17px;height:17px;flex-shrink:0;margin-top:1px}
+.dfoot .btn{width:100%}
+
+/* checkout + confirm screens */
+.screen{display:none;flex-direction:column;height:100%}
+.screen.active{display:flex}
+.ditems form{display:flex;flex-direction:column;gap:13px;padding:18px 0}
+.field label{display:block;font-size:.82rem;font-weight:700;margin-bottom:5px;color:var(--ink)}
+.field input,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:.95rem;background:#fff;transition:.15s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--green)}
+.back{background:none;border:none;color:var(--green-d);cursor:pointer;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:5px;padding:4px 0}
+.confirm{text-align:center;padding:50px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}
+.confirm .tick{width:74px;height:74px;border-radius:999px;background:#e8f8ee;display:grid;place-items:center;margin-bottom:18px}
+.confirm .tick svg{width:38px;height:38px;color:var(--green)}
+.confirm h3{font-size:1.4rem;margin-bottom:8px}
+.confirm p{color:var(--muted);margin-bottom:6px}
+
+/* sticky mobile cart */
+.mcart{display:none;position:fixed;bottom:0;left:0;right:0;z-index:55;background:#fff;border-top:1px solid var(--line);padding:10px 16px;box-shadow:0 -6px 20px -10px rgba(0,0,0,.18)}
+.mcart .btn{width:100%}
+
+/* toast */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600;font-size:.92rem;z-index:120;opacity:0;visibility:hidden;transition:.3s;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);display:flex;align-items:center;gap:9px}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast svg{width:18px;height:18px;color:#5fe39a}
+
+.fade{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fade.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .feature .wrap{grid-template-columns:1fr}
+  .feature .txt{padding:36px 22px}
+  .feature .pic{min-height:240px;order:-1}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  nav.main{display:none}
+  .burger{display:flex}
+  nav.mob{position:fixed;top:70px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 22px 18px;gap:2px;transform:translateY(-130%);transition:.3s;z-index:50;display:flex}
+  nav.mob.open{transform:translateY(0)}
+  nav.mob a{padding:12px 0;font-weight:600;border-bottom:1px solid var(--line);color:var(--ink)}
+  .cart-btn span.lbl{display:none}
+  .mcart{display:block}
+  body{padding-bottom:66px}
+  .whole .box{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:430px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:13px}
+  .card .body{padding:11px 11px 13px}
+  .card h3{font-size:.92rem}
+  .add{padding:8px 11px;font-size:.8rem}
+  .card .price{font-size:1.05rem}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- announcement strip -->
+<div class="strip"><b>Free delivery</b> on orders over $80 · Freshly grown in Rolleston, Canterbury 🌿 <!-- CONFIRM: offer/threshold --></div>
+
+<!-- header -->
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo"><!-- LOGO TO SWAP --><span class="mark">❀</span>SUPA<span>FLORA</span></a>
+    <nav class="main">
+      <a href="#shop">Shop</a>
+      <a href="#sandersonia">Sandersonia</a>
+      <a href="#wholesale">Wholesale</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="hd-right">
+      <button class="cart-btn" id="openCart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="lbl">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mob" id="mobNav">
+    <a href="#shop">Shop</a>
+    <a href="#sandersonia">Sandersonia</a>
+    <a href="#wholesale">Wholesale</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- hero -->
+<section class="hero" id="top">
+  <!-- PHOTO TO SWAP: lush nursery / signature plant hero -->
+  <img class="bg" src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=1900&q=80" alt="Plants growing in a nursery" onerror="this.style.display='none'">
+  <div class="wrap">
+    <h1>Premium plants &amp; flowers, grown in Canterbury</h1>
+    <p>Nursery-fresh, grower-direct. Shipped nationwide from our Rolleston glasshouses.</p>
+    <div class="cta">
+      <a href="#shop" class="btn lg">Shop now</a>
+      <a href="#sandersonia" class="btn ghost lg">Meet Sandersonia</a>
+    </div>
+  </div>
+</section>
+
+<!-- trust row -->
+<div class="trust">
+  <div class="wrap">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg> Grower-direct freshness</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg> Nationwide delivery</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg> Grown with care</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg> Trusted NZ exporter</div>
+  </div>
+</div>
+
+<!-- shop -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <h2>Shop the nursery</h2>
+        <p>Fresh stock, picked and packed to order.</p>
+      </div>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="signature">Signature</button>
+      <button class="chip" data-cat="flowering">Flowering</button>
+      <button class="chip" data-cat="houseplants">Houseplants</button>
+      <button class="chip" data-cat="native">Native</button>
+    </div>
+    <div class="grid" id="grid"><!-- products injected by JS --></div>
+  </div>
+</section>
+
+<!-- sandersonia feature -->
+<section class="feature" id="sandersonia">
+  <div class="wrap">
+    <div class="txt fade">
+      <div class="eyebrow">Our signature bloom</div>
+      <h2>Sandersonia — golden bells of Canterbury</h2>
+      <p>Our signature export cut flower. Glowing orange-gold lanterns on slender stems — grown here in Rolleston and shipped to florists around the world.</p>
+      <a href="#shop" class="btn">Shop Sandersonia</a>
+    </div>
+    <div class="pic">
+      <!-- PHOTO TO SWAP: real Sandersonia / golden bell flowers -->
+      <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1100&q=80" alt="Golden bell flowers" onerror="this.src='https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=80'">
+    </div>
+  </div>
+</section>
+
+<!-- wholesale strip -->
+<section class="whole" id="wholesale">
+  <div class="wrap">
+    <div class="box fade">
+      <div>
+        <h3>Wholesale &amp; export enquiries</h3>
+        <p>Florists, landscapers and exporters — talk to us about volume supply.</p>
+      </div>
+      <a href="#contact" class="btn ghost">Wholesale enquiries</a>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo"><span class="mark">❀</span>SUPA<span style="color:var(--green)">FLORA</span></div>
+        <p>Premium plants, flowers and signature Sandersonia golden bells — grown in Rolleston, Canterbury and shipped nationwide.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a class="fl" href="#shop">All plants</a>
+        <a class="fl" href="#sandersonia">Sandersonia</a>
+        <a class="fl" href="#wholesale">Wholesale</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <!-- CONFIRM: contact email -->
+        <a class="fl" href="mailto:craig@aeroflora.co.nz">craig@aeroflora.co.nz</a>
+        <p style="margin-top:6px">Rolleston, Canterbury<br>New Zealand</p>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>© <span id="yr"></span> SUPAFLORA — a Bensons Flowers company.</span>
+      <span>Website by Websites By Will</span>
+    </div>
+  </div>
+</footer>
+
+<!-- sticky mobile cart -->
+<div class="mcart"><button class="btn" id="mCartBtn">View cart · <span id="mCartTotal">$0.00</span></button></div>
+
+<!-- cart drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+
+  <!-- CART screen -->
+  <div class="screen active" id="screenCart">
+    <div class="dhead"><h3>Your cart</h3><button class="close" id="closeCart">✕</button></div>
+    <div class="ditems" id="cartItems"></div>
+    <div class="dfoot" id="cartFoot">
+      <div class="subt"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+      <p class="ship-note">Shipping &amp; delivery calculated at checkout.</p>
+      <button class="btn" id="toCheckout">Checkout</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT screen -->
+  <div class="screen" id="screenCheckout">
+    <div class="dhead"><button class="back" id="backToCart">‹ Back</button><button class="close" id="closeCart2">✕</button></div>
+    <div class="ditems">
+      <h3 style="margin-bottom:6px">Checkout</h3>
+      <div class="demo-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        This is a demonstration store — online payments will be enabled at launch. No payment is taken.
+      </div>
+      <form id="checkoutForm" autocomplete="on">
+        <div class="field"><label>Full name</label><input required name="name" placeholder="Jane Smith"></div>
+        <div class="field"><label>Email</label><input required type="email" name="email" placeholder="jane@email.com"></div>
+        <div class="field"><label>Delivery address</label><textarea required name="address" rows="3" placeholder="Street, suburb, city, postcode"></textarea></div>
+      </form>
+    </div>
+    <div class="dfoot">
+      <div class="subt"><span>Order total</span><span id="subtotal2">$0.00</span></div>
+      <p class="ship-note">Demo checkout — places a sample order only.</p>
+      <button class="btn" id="placeOrder">Place demo order</button>
+    </div>
+  </div>
+
+  <!-- CONFIRM screen -->
+  <div class="screen" id="screenConfirm">
+    <div class="dhead"><h3>Order placed</h3><button class="close" id="closeCart3">✕</button></div>
+    <div class="confirm">
+      <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>Thank you! 🌿</h3>
+      <p id="confirmName">Your sample order has been received.</p>
+      <p style="font-size:.86rem">No payment was taken — this is a demonstration store. Online payments will be enabled at launch.</p>
+      <button class="btn" id="keepShopping" style="margin-top:20px">Continue shopping</button>
+    </div>
+  </div>
+</aside>
+
+<!-- toast -->
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span id="toastMsg">Added to cart</span></div>
+
+<script>
+/* ============================================================
+   SUPAFLORA SHOP — in-memory demo cart (NO localStorage)
+   Edit PRODUCTS to rotate stock — grid, cart & filters auto-update.
+   <!-- CONFIRM: product names, prices, categories, tags -->
+   ============================================================ */
+const PRODUCTS = [
+  {id:'sand-bunch',  name:'Sandersonia Bunch',      cat:'signature',  price:38.00, unit:'10 stems', tag:'Signature', gold:true,
+    img:'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=700&q=80', desc:'Golden bell cut flowers, fresh from our glasshouse.'},
+  {id:'sand-bulbs',  name:'Sandersonia Bulbs ×5',   cat:'signature',  price:24.00, unit:'pack of 5', tag:'Signature', gold:true,
+    img:'https://images.unsplash.com/photo-1524055988636-436cfa46e59e?auto=format&fit=crop&w=700&q=80', desc:'Grow your own golden bells next summer.'},
+  {id:'peace-lily',  name:'Peace Lily',             cat:'houseplants',price:32.00, unit:'14cm pot',
+    img:'https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?auto=format&fit=crop&w=700&q=80', desc:'Easy-care, air-purifying classic.'},
+  {id:'monstera',    name:'Monstera Deliciosa',     cat:'houseplants',price:45.00, unit:'17cm pot', tag:'Popular',
+    img:'https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=700&q=80', desc:'Statement split-leaf foliage.'},
+  {id:'lavender',    name:'English Lavender',       cat:'flowering',  price:18.50, unit:'1.5L pot',
+    img:'https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80', desc:'Fragrant, bee-friendly and hardy.'},
+  {id:'hydrangea',   name:'Hydrangea',              cat:'flowering',  price:29.00, unit:'2L pot',
+    img:'https://images.unsplash.com/photo-1597305877032-0668b3c6413a?auto=format&fit=crop&w=700&q=80', desc:'Big summer blooms in blue & pink.'},
+  {id:'flax',        name:'Harakeke Flax',          cat:'native',     price:26.00, unit:'2L pot',
+    img:'https://images.unsplash.com/photo-1509423350716-97f9360b4e09?auto=format&fit=crop&w=700&q=80', desc:'Hardy NZ native, architectural form.'},
+  {id:'kowhai',      name:'Kōwhai Tree',            cat:'native',     price:34.00, unit:'2.5L pot', tag:'Native',
+    img:'https://images.unsplash.com/photo-1444392061186-9fc38f84f726?auto=format&fit=crop&w=700&q=80', desc:'Golden spring flowers, loved by tūī.'},
+  {id:'orchid',      name:'Phalaenopsis Orchid',    cat:'flowering',  price:42.00, unit:'12cm pot',
+    img:'https://images.unsplash.com/photo-1524598171350-f9b7bb9eeaa1?auto=format&fit=crop&w=700&q=80', desc:'Elegant, long-lasting indoor blooms.'},
+  {id:'fern',        name:'Boston Fern',            cat:'houseplants',price:28.00, unit:'hanging pot',
+    img:'https://images.unsplash.com/photo-1597305526672-93e22bea4a87?auto=format&fit=crop&w=700&q=80', desc:'Lush, leafy and low-fuss.'},
+  {id:'rose',        name:'Garden Rose',            cat:'flowering',  price:31.00, unit:'3L pot',
+    img:'https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&w=700&q=80', desc:'Classic fragrant blooms all summer.'},
+  {id:'succulent',   name:'Succulent Trio',         cat:'houseplants',price:22.00, unit:'set of 3', tag:'Value',
+    img:'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80', desc:'Three potted favourites, ready to style.'},
+  {id:'tulip',       name:'Tulip Bulbs ×20',        cat:'flowering',  price:19.00, unit:'pack of 20',
+    img:'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=700&q=80', desc:'Plant in autumn for a spring show.'},
+  {id:'pittos',      name:'Pittosporum',            cat:'native',     price:24.00, unit:'2L pot',
+    img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=700&q=80', desc:'Fast native hedging & screening.'},
+  {id:'olive',       name:'Olive Tree',             cat:'signature',  price:58.00, unit:'5L pot', tag:'Premium',
+    img:'https://images.unsplash.com/photo-1445264918150-66a2371142a2?auto=format&fit=crop&w=700&q=80', desc:'Silvery evergreen, Mediterranean charm.'}
+];
+
+const FALLBACK='https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=700&q=80';
+const cart = {};        // id -> qty (in-memory only)
+let activeCat = 'all';
+
+const $ = s => document.querySelector(s);
+const money = n => '$'+n.toFixed(2);
+const byId = id => PRODUCTS.find(p=>p.id===id);
+
+/* ----- render grid ----- */
+function renderGrid(){
+  const grid = $('#grid');
+  const list = PRODUCTS.filter(p=>activeCat==='all'||p.cat===activeCat);
+  grid.innerHTML = list.map(p=>`
+    <div class="card fade">
+      <div class="imgwrap">
+        <!-- PHOTO TO SWAP -->
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK}'">
+        ${p.tag?`<span class="tag${p.gold?' gold':''}">${p.tag}</span>`:''}
+      </div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="row">
+          <div class="price">${money(p.price)} <small>/ ${p.unit}</small></div>
+          <button class="add" data-add="${p.id}" aria-label="Add ${p.name} to cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+  observeFades();
+}
+
+/* ----- cart logic ----- */
+function addToCart(id){
+  cart[id] = (cart[id]||0)+1;
+  updateCart();
+  showToast(byId(id).name+' added');
+  pulseCount();
+}
+function setQty(id,delta){
+  cart[id]=(cart[id]||0)+delta;
+  if(cart[id]<=0) delete cart[id];
+  updateCart();
+}
+function removeItem(id){ delete cart[id]; updateCart(); }
+
+function cartTotal(){
+  return Object.entries(cart).reduce((s,[id,q])=>s+byId(id).price*q,0);
+}
+function cartQty(){
+  return Object.values(cart).reduce((s,q)=>s+q,0);
+}
+
+function updateCart(){
+  const items = $('#cartItems');
+  const entries = Object.entries(cart);
+  const count = cartQty();
+
+  // header count
+  const cc = $('#cartCount');
+  cc.textContent = count;
+  cc.classList.toggle('show', count>0);
+
+  // mobile bar total
+  $('#mCartTotal').textContent = money(cartTotal());
+
+  if(entries.length===0){
+    items.innerHTML = `<div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <p>Your cart is empty.</p></div>`;
+    $('#cartFoot').style.display='none';
+  } else {
+    $('#cartFoot').style.display='block';
+    items.innerHTML = entries.map(([id,q])=>{
+      const p = byId(id);
+      return `<div class="litem">
+        <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src='${FALLBACK}'">
+        <div class="li-b">
+          <h4>${p.name}</h4>
+          <div class="li-price">${money(p.price)} / ${p.unit}</div>
+          <div class="qty">
+            <button data-dec="${id}" aria-label="Decrease">−</button>
+            <span>${q}</span>
+            <button data-inc="${id}" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div class="li-r">
+          <span class="lp">${money(p.price*q)}</span>
+          <button class="rm" data-rm="${id}">Remove</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  $('#subtotal').textContent = money(cartTotal());
+  $('#subtotal2').textContent = money(cartTotal());
+}
+
+/* ----- drawer screens ----- */
+function openDrawer(){ $('#overlay').classList.add('open'); $('#drawer').classList.add('open'); showScreen('Cart'); }
+function closeDrawer(){ $('#overlay').classList.remove('open'); $('#drawer').classList.remove('open'); }
+function showScreen(name){
+  ['Cart','Checkout','Confirm'].forEach(s=>$('#screen'+s).classList.toggle('active', s===name));
+}
+
+/* ----- toast + count pulse ----- */
+let toastT;
+function showToast(msg){
+  $('#toastMsg').textContent = msg;
+  const t=$('#toast'); t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),1900);
+}
+function pulseCount(){
+  const cc=$('#cartCount');
+  cc.style.transform='scale(1.35)';
+  setTimeout(()=>cc.style.transform='',180);
+}
+
+/* ----- events ----- */
+document.addEventListener('click', e=>{
+  const add=e.target.closest('[data-add]'); if(add){ addToCart(add.dataset.add); return; }
+  const inc=e.target.closest('[data-inc]'); if(inc){ setQty(inc.dataset.inc,1); return; }
+  const dec=e.target.closest('[data-dec]'); if(dec){ setQty(dec.dataset.dec,-1); return; }
+  const rm=e.target.closest('[data-rm]');  if(rm){ removeItem(rm.dataset.rm); return; }
+  const chip=e.target.closest('.chip');    if(chip){
+    activeCat=chip.dataset.cat;
+    document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active',c===chip));
+    renderGrid();
+  }
+});
+$('#openCart').onclick = openDrawer;
+$('#mCartBtn').onclick = openDrawer;
+$('#overlay').onclick = closeDrawer;
+$('#closeCart').onclick = closeDrawer;
+$('#closeCart2').onclick = closeDrawer;
+$('#closeCart3').onclick = closeDrawer;
+$('#toCheckout').onclick = ()=>{ if(cartQty()===0){showToast('Your cart is empty');return;} showScreen('Checkout'); };
+$('#backToCart').onclick = ()=>showScreen('Cart');
+$('#placeOrder').onclick = ()=>{
+  const f=$('#checkoutForm');
+  if(!f.reportValidity()) return;
+  const name=f.name.value.trim().split(' ')[0]||'there';
+  $('#confirmName').textContent = `Thanks ${name} — your sample order has been received.`;
+  for(const k in cart) delete cart[k];
+  updateCart();
+  showScreen('Confirm');
+};
+$('#keepShopping').onclick = closeDrawer;
+
+/* burger */
+$('#burger').onclick = function(){ this.classList.toggle('x'); $('#mobNav').classList.toggle('open'); };
+document.querySelectorAll('nav.mob a').forEach(a=>a.onclick=()=>{ $('#burger').classList.remove('x'); $('#mobNav').classList.remove('open'); });
+
+/* header solid handled by CSS; scroll-reveal */
+let io;
+function observeFades(){
+  if(!io){
+    io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.12});
+  }
+  document.querySelectorAll('.fade:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* init */
+$('#yr').textContent = new Date().getFullYear();
+renderGrid();
+updateCart();
+observeFades();
+</script>
+</body>
+</html>
